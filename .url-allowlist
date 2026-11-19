@@ -4,3 +4,6 @@
 
 # Broadpeak private npm registry used for the SmartLib packages
 https://delivery-platform.broadpeak.tv/js/*
+
+# Broadpeak private Maven repository used for the SmartLib Android packages
+https://delivery-platform.broadpeak.tv/android/repository/*

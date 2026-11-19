@@ -5,7 +5,7 @@ When the viewer pauses playback, the player requests a pause ad and shows it as 
 | Platform | Status |
 | --- | --- |
 | [Web](web) | available (Shaka Player) |
-| Android | planned |
+| [Android TV](android) | available (Media3 ExoPlayer) |
 | iOS | planned |
 
 ## Prerequisite: a service

@@ -8,7 +8,7 @@ Not every example exists on every platform.
 
 | Use case | Web | Android | iOS |
 | --- | --- | --- | --- |
-| [Pause ads](examples/pause-ads) | [available](examples/pause-ads/web) | planned | planned |
+| [Pause ads](examples/pause-ads) | [available](examples/pause-ads/web) | [available (TV)](examples/pause-ads/android) | planned |
 
 ## Layout and conventions
 

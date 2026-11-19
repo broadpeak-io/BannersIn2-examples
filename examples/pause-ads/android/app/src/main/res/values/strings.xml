@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Pause Ads</string>
+    <string name="button_load">LOAD STREAM</string>
+    <string name="no_stream_url">No stream URL.\n\nStart the app with one:\nadb shell am start -n io.broadpeak.examples.pauseads/.MainActivity --es url &lt;service URL&gt;\n\nOr set streamUrl in local.properties. See the README.</string>
+</resources>
