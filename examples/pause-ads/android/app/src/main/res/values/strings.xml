@@ -1,5 +1,18 @@
 <resources>
     <string name="app_name">Pause Ads</string>
+    <string name="masthead">BANNERSIN2 · PAUSE ADS</string>
+    <string name="heading">Pause the video. Show a relevant ad.</string>
+    <string name="lead">When the viewer presses pause, the player asks the ad server for a pause ad and shows it as an interactive overlay on the paused frame.</string>
+    <string name="benefit_1_title">Triggered by the viewer</string>
+    <string name="benefit_1_text">The ad is only requested when the viewer pauses.</string>
+    <string name="benefit_2_title">Interactive creative</string>
+    <string name="benefit_2_text">Resume, dismiss, or open a landing page.</string>
+    <string name="benefit_3_title">Measured in the player</string>
+    <string name="benefit_3_text">Impressions and clicks are tracked in the player.</string>
     <string name="button_load">LOAD STREAM</string>
-    <string name="no_stream_url">No stream URL.\n\nStart the app with one:\nadb shell am start -n io.broadpeak.examples.pauseads/.MainActivity --es url &lt;service URL&gt;\n\nOr set streamUrl in local.properties. See the README.</string>
+    <string name="label_stream_url">Stream URL</string>
+    <string name="hint_stream_url">Paste your service URL here</string>
+    <string name="button_enter_url">ENTER STREAM URL</string>
+    <string name="no_stream_url">Enter a stream URL first.</string>
+    <string name="instructions">You get a stream URL by following the Pause Ads playbook (see the README).\n\nOr start the app from a computer:\nadb shell am start -n io.broadpeak.examples.pauseads/.MainActivity --es url &lt;service URL&gt;\n\nOr set streamUrl in local.properties.</string>
 </resources>

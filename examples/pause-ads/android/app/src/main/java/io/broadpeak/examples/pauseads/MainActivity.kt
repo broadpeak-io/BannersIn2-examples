@@ -17,21 +17,19 @@ class MainActivity : ComponentActivity() {
             startActivity(Intent(this, PlayerActivity::class.java).putExtras(intent))
         }
 
-        // The stream URL is never in the code: it comes from streamUrl in local.properties
-        if (BuildConfig.STREAM_URL.isBlank()) {
-            findViewById<View>(R.id.buttonLoad).visibility = View.GONE
-            findViewById<View>(R.id.textNoStreamUrl).visibility = View.VISIBLE
-            return
+        findViewById<View>(R.id.buttonEnterUrl).setOnClickListener {
+            startActivity(Intent(this, UrlActivity::class.java))
         }
 
-        findViewById<View>(R.id.buttonLoad).setOnClickListener {
-            startActivity(
-                Intent(
-                    this,
-                    PlayerActivity::class.java
-                )
-                    .putExtra("url", BuildConfig.STREAM_URL)
-            )
+        // The stream URL is never in the code: streamUrl in local.properties, if set, gets a one-press button
+        if (BuildConfig.STREAM_URL.isNotBlank()) {
+            findViewById<View>(R.id.buttonLoad).apply {
+                visibility = View.VISIBLE
+                setOnClickListener {
+                    startActivity(Intent(this@MainActivity, PlayerActivity::class.java).putExtra("url", BuildConfig.STREAM_URL))
+                }
+                requestFocus()
+            }
         }
     }
 }

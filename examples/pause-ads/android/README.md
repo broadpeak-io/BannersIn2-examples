@@ -10,7 +10,7 @@ Media3 ExoPlayer + SmartLib + the SIMID controller 0.11.0. Pausing the video req
    ./gradlew installDebug
    ```
    The first build fetches the SIMID controller (see Versions). Android Studio writes `local.properties` for you; on the command line it must contain `sdk.dir=<your SDK path>`.
-3. Start it on an Android TV device or emulator, with the service URL (or set `streamUrl=<service URL>` in `local.properties`, rebuild, and press **LOAD STREAM**):
+3. Start it on an Android TV device or emulator, then select **ENTER STREAM URL**, paste or type the service URL on the page that opens, and select **LOAD STREAM**. To skip the typing, pass it as an extra:
    ```
    adb shell am start -n io.broadpeak.examples.pauseads/.MainActivity --es url "<service URL>"
    ```
@@ -54,7 +54,8 @@ For ad parameters, a key that already exists in the ad is overwritten and values
 It follows the SIMID controller's own Android sample app: a `MainActivity` that starts a `PlayerActivity`, which holds the player, SmartLib and the SIMID controller callbacks.
 
 ```
-app/src/main/java/.../MainActivity.kt      LOAD STREAM button; forwards the launch extras to the player
+app/src/main/java/.../MainActivity.kt      branded start screen; opens the URL page, or loads `streamUrl` from `local.properties` directly if set; forwards the launch extras to the player
+app/src/main/java/.../UrlActivity.kt       page with the Stream URL field and the keyboard; starts the player
 app/src/main/java/.../PlayerActivity.kt    player, SmartLib, SIMID controller, pause ad logic
 controller.json                             the SIMID controller version (git ref) to use
 settings.gradle.kts                         fetches that ref into .deps/ and includes it as :controller
@@ -62,6 +63,12 @@ gradle/libs.versions.toml                   the other pinned versions
 ```
 
 Differences from the sample: the pause ad logic; the stream URL comes from `local.properties` or an extra instead of being in the code; creative sizes are in dp (the WebView lays out in dp); navigation is logged and ignored.
+
+## Branding
+
+Only the start screen (`res/layout/activity_main.xml`), the URL page (`res/layout/activity_url.xml`) and the app icons are branded: the Android TV home banner is `res/drawable-xhdpi/banner.png` and the launcher icon is `res/mipmap-*/ic_launcher.png`, both showing the Broadpeak.io symbol and the app name ("Pause Ads"). The symbol alone, without the company name, is `res/drawable/logo.xml`. The player screen is never branded, so playback is always full-frame.
+
+To rebrand, edit the colours in `res/values/colors.xml`, the wording in `res/values/strings.xml` and the symbol in `res/drawable/logo.xml`. Replace the banner and launcher PNGs to give another example its own name. To remove the branding, strip the branded views (logo, heading, benefit cards) from `activity_main.xml` and `activity_url.xml`, and drop the `android:banner` attribute in `AndroidManifest.xml`.
 
 ## Versions
 
