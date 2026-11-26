@@ -138,6 +138,7 @@ class PlayerActivity : AppCompatActivity() {
         handler.removeCallbacksAndMessages(null)
         simidControllers.forEach { (key, controller) ->  controller.reset() }
         simidControllers.clear()
+        session?.stopStreamingSession()
         player?.stop()
         player?.release()
         if (session != null) SmartLib.getInstance().release()
@@ -185,7 +186,7 @@ class PlayerActivity : AppCompatActivity() {
     private fun initSmartLib(url: String) {
         val domain = URL(url).host
 
-        SmartLib.getInstance().init(this, "", "", domain);
+        SmartLib.getInstance().init(applicationContext, "", "", domain)
 
         session = SmartLib.getInstance().createStreamingSession()
         session?.let { sSession ->
