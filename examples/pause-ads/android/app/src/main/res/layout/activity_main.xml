@@ -4,9 +4,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/brand_purple"
-    android:gravity="center_vertical"
+    android:gravity="top"
     android:orientation="horizontal"
     android:paddingStart="64dp"
+    android:paddingTop="48dp"
     android:paddingEnd="64dp"
     tools:context=".MainActivity">
 
@@ -134,17 +135,21 @@
         android:orientation="vertical">
 
         <ImageView
-            android:layout_width="220dp"
+            android:layout_width="300dp"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
             android:contentDescription="@string/app_name"
             android:src="@drawable/logo" />
 
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
         <Button
             android:id="@+id/buttonLoad"
             android:layout_width="320dp"
             android:layout_height="52dp"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_button"
             android:text="@string/button_load"
             android:textColor="@color/white"

@@ -66,9 +66,9 @@ Differences from the sample: the pause ad logic; the stream URL comes from `loca
 
 ## Branding
 
-Only the start screen (`res/layout/activity_main.xml`), the URL page (`res/layout/activity_url.xml`) and the app icons are branded: the Android TV home banner is `res/drawable-xhdpi/banner.png` and the launcher icon is `res/mipmap-*/ic_launcher.png`, both showing the Broadpeak.io symbol and the app name ("Pause Ads"). The symbol alone, without the company name, is `res/drawable/logo.xml`. The player screen is never branded, so playback is always full-frame.
+Only the start screen (`res/layout/activity_main.xml`), the URL page (`res/layout/activity_url.xml`) and the app icons are branded: the Android TV home banner is `res/drawable-xhdpi/banner.png` and the launcher icon is `res/mipmap-*/ic_launcher.png`, both showing only the Broadpeak.io symbol (kept as a vector in `res/drawable/logo_mark.xml`) and the app name ("Pause Ads"). The screens use the full logo, `res/drawable/logo.xml`. The player screen is never branded, so playback is always full-frame.
 
-To rebrand, edit the colours in `res/values/colors.xml`, the wording in `res/values/strings.xml` and the symbol in `res/drawable/logo.xml`. Replace the banner and launcher PNGs to give another example its own name. To remove the branding, strip the branded views (logo, heading, benefit cards) from `activity_main.xml` and `activity_url.xml`, and drop the `android:banner` attribute in `AndroidManifest.xml`.
+To rebrand, edit the colours in `res/values/colors.xml`, the wording in `res/values/strings.xml` and the logo in `res/drawable/logo.xml`. Replace the banner and launcher PNGs to give another example its own name. To remove the branding, strip the branded views (logo, heading, benefit cards) from `activity_main.xml` and `activity_url.xml`, and drop the `android:banner` attribute in `AndroidManifest.xml`.
 
 ## Versions
 

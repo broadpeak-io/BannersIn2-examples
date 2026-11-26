@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">Pause Ads</string>
     <string name="masthead">BANNERSIN2 · PAUSE ADS</string>
-    <string name="heading">Pause the video. Show a relevant ad.</string>
+    <string name="heading">Pause the video.\nShow a relevant ad.</string>
     <string name="lead">When the viewer presses pause, the player asks the ad server for a pause ad and shows it as an interactive overlay on the paused frame.</string>
     <string name="benefit_1_title">Triggered by the viewer</string>
     <string name="benefit_1_text">The ad is only requested when the viewer pauses.</string>
